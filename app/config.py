@@ -1,0 +1,2 @@
+MODEL_NAME = "qwen3:1.7b"
+
