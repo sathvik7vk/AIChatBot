@@ -4,9 +4,14 @@ from app.config import MODEL_NAME
 
 
 def generate_response(messages):
-    response = ollama.chat(
+    stream = ollama.chat(
         model=MODEL_NAME,
-        messages=messages
+        messages=messages,
+        stream=True
     )
 
-    return response["message"]["content"]
+    for chunk in stream:
+        content = chunk["message"]["content"]
+
+        if content:
+            yield content

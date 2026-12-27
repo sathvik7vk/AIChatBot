@@ -18,16 +18,22 @@ def main():
 
         conversation.add_user_message(user_input)
 
-        response = generate_response(
+        print("\nAI: ", end="", flush=True)
+
+        response_parts = []
+
+        for chunk in generate_response(
             conversation.get_messages()
-        )
+        ):
+            print(chunk, end="", flush=True)
+            response_parts.append(chunk)
+
+        response = "".join(response_parts)
+
+        print()
 
         conversation.add_assistant_message(response)
-
-        print("\nAI:", response)
 
 
 if __name__ == "__main__":
     main()
-
-    
