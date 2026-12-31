@@ -26,3 +26,6 @@ models/
 *.bak
 
 
+# SQLite database files
+*.db
+
